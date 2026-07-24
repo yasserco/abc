@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملفات الرقمية - مكتبة خادم العلم بزبيد</title>
+  <link rel="stylesheet" href="styles/main-style.css">
+  <script src="config/app-config.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    });
+  </script>
+  <script src="scripts/files-manager.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div style="width: 40px; height: 40px; background: var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;">📚</div>
+        مكتبة خادم العلم
+      </a>
+      <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="catalog-manuscripts.html">فهرس المخطوطات</a>
+        <a href="digital-files.html" class="active">المستودع الرقمي</a>
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top: 40px; min-height: 60vh;">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h1 style="color: var(--primary-color);">المستودع الرقمي (التعرف التلقائي)</h1>
+      <p style="font-size: 1.1rem;">يعرض هذا القسم تلقائياً جميع الملفات بصيغ (PDF, DOC, DOCX, TXT) المتواجدة في مجلدات النظام.</p>
+    </div>
+
+    <!-- حاوية الملفات الديناميكية -->
+    <div id="digital-files-gallery" class="grid grid-4">
+      <!-- سيتم التعبئة بواسطة files-manager.js -->
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p>مكتبة خادم العلم بزبيد &copy; 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('zb_lib_theme', isDark ? 'light' : 'dark');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // استدعاء دالة عرض الملفات
+      if (window.zbFilesManager) {
+        window.zbFilesManager.renderStandaloneGallery('digital-files-gallery');
+      }
+    });
+  </script>
+</body>
+</html>

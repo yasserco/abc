@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معرض الصور الرقمية - مكتبة خادم العلم بزبيد</title>
+  <link rel="stylesheet" href="styles/main-style.css">
+  <script src="config/app-config.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div style="width: 40px; height: 40px; background: var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;">📚</div>
+        مكتبة خادم العلم
+      </a>
+      <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="catalog-manuscripts.html">فهرس المخطوطات</a>
+        <a href="gallery-heritage.html" class="active">المعرض الرقمي</a>
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top: 40px; min-height: 60vh;">
+    <h1 style="text-align: center; margin-bottom: 40px;">معرض التراث البصري والزخارف الإسلامية</h1>
+    
+    <div class="grid grid-3">
+      <div class="card" style="padding: 10px;">
+        <div style="height: 250px; background: #e6d7c3; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent-color); margin-bottom: 10px;">
+          <span style="color: var(--primary-color);">صورة مخطوطة مزخرفة</span>
+        </div>
+        <h4 style="text-align: center;">زخرفة فاتحة كتاب (القرن 9 هـ)</h4>
+      </div>
+
+      <div class="card" style="padding: 10px;">
+        <div style="height: 250px; background: #e6d7c3; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent-color); margin-bottom: 10px;">
+          <span style="color: var(--primary-color);">صورة لمدينة زبيد</span>
+        </div>
+        <h4 style="text-align: center;">مبنى مكتبة خادم العلم التاريخي</h4>
+      </div>
+
+      <div class="card" style="padding: 10px;">
+        <div style="height: 250px; background: #e6d7c3; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent-color); margin-bottom: 10px;">
+          <span style="color: var(--primary-color);">صورة خطاط</span>
+        </div>
+        <h4 style="text-align: center;">نماذج من الخط النسخي اليمني</h4>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p>مكتبة خادم العلم بزبيد &copy; 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('zb_lib_theme', isDark ? 'light' : 'dark');
+    }
+  </script>
+</body>
+</html>

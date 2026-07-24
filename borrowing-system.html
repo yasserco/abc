@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام الإعارة - مكتبة خادم العلم بزبيد</title>
+  <link rel="stylesheet" href="styles/main-style.css">
+  <script src="config/app-config.js" defer></script>
+  <script src="scripts/borrowing-logic.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar" style="background-color: var(--primary-color);">
+    <div class="container">
+      <a href="index.html" class="navbar-brand" style="color: #fff;">
+        ⚙️ نظام الإعارة | خادم العلم
+      </a>
+      <div class="nav-links">
+        <a href="librarian-dashboard.html" style="color: #fff;">العودة للوحة التحكم</a>
+        <button class="theme-toggle" onclick="toggleTheme()" style="color: #fff;">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top: 40px; min-height: 60vh;">
+    <h1 style="margin-bottom: 30px;">إدارة عمليات الإعارة والإرجاع</h1>
+    
+    <div class="grid grid-2">
+      <!-- نموذج الإعارة -->
+      <div class="card">
+        <h2 style="margin-bottom: 20px;">تسجيل إعارة جديدة</h2>
+        <form id="borrow-form">
+          <div class="form-group">
+            <label class="form-label">رقم المستفيد (الباحث)</label>
+            <input type="text" id="user-id" class="form-control" placeholder="مثال: USR-101" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الرقم التسلسلي للمادة</label>
+            <input type="text" id="item-id" class="form-control" placeholder="مثال: MS-002" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">تأكيد الإعارة</button>
+        </form>
+      </div>
+
+      <!-- إحصائيات الإعارة -->
+      <div class="card" style="background-color: var(--bg-light);">
+        <h2 style="margin-bottom: 20px;">تنبيهات النظام</h2>
+        <ul style="line-height: 1.8;">
+          <li style="color: red;">⚠️ يوجد (3) إعارات متأخرة تحتاج إلى متابعة.</li>
+          <li>📌 الحد الأقصى للإعارة لكل باحث هو (5) مواد.</li>
+          <li>📌 مدة الإعارة الافتراضية هي 14 يوماً.</li>
+          <li style="color: var(--primary-color);">✔ تم استرجاع مخطوطة "القاموس المحيط" بنجاح اليوم.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- جدول الإعارات النشطة -->
+    <div class="card" style="margin-top: 30px;">
+      <h2 style="margin-bottom: 20px;">سجل الإعارات المباشر</h2>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: right;">
+          <thead>
+            <tr style="background-color: var(--bg-light); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 15px;">رقم العملية</th>
+              <th style="padding: 15px;">المستفيد</th>
+              <th style="padding: 15px;">المادة</th>
+              <th style="padding: 15px;">تاريخ الإعارة</th>
+              <th style="padding: 15px;">تاريخ الاستحقاق</th>
+              <th style="padding: 15px;">الحالة والإجراء</th>
+            </tr>
+          </thead>
+          <tbody id="borrowings-table-body">
+            <!-- سيتم التعبئة بواسطة borrowing-logic.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('zb_lib_theme', isDark ? 'light' : 'dark');
+    }
+  </script>
+</body>
+</html>

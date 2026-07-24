@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة المستفيدين - مكتبة خادم العلم بزبيد</title>
+  <link rel="stylesheet" href="styles/main-style.css">
+  <script src="config/app-config.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar" style="background-color: var(--primary-color);">
+    <div class="container">
+      <a href="index.html" class="navbar-brand" style="color: #fff;">
+        ⚙️ لوحة الإدارة | خادم العلم
+      </a>
+      <div class="nav-links">
+        <a href="librarian-dashboard.html" style="color: #fff;">العودة للوحة التحكم</a>
+        <button class="theme-toggle" onclick="toggleTheme()" style="color: #fff;">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top: 40px; min-height: 60vh;">
+    <h1 style="margin-bottom: 30px;">إدارة المستفيدين والباحثين</h1>
+    
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <input type="text" class="form-control" placeholder="ابحث عن اسم، رقم بطاقة..." style="width: 300px;">
+        <button class="btn btn-primary" onclick="alert('واجهة إضافة باحث جديد')">+ إضافة باحث جديد</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: right;">
+          <thead>
+            <tr style="background-color: var(--bg-light); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 15px;">رقم العضوية</th>
+              <th style="padding: 15px;">الاسم الرباعي</th>
+              <th style="padding: 15px;">الدور/الصفة</th>
+              <th style="padding: 15px;">الإعارات النشطة</th>
+              <th style="padding: 15px;">حالة الحساب</th>
+              <th style="padding: 15px;">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body">
+            <tr>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">USR-101</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">أحمد عبد الوهاب الزبيدي</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">باحث ماجستير</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">2</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);"><span style="color: green;">نشط</span></td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">
+                <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">تعديل</button>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">USR-102</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">محمد حسن الأشعري</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">طالب علم</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">0</td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);"><span style="color: green;">نشط</span></td>
+              <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">
+                <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">تعديل</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('zb_lib_theme', isDark ? 'light' : 'dark');
+    }
+  </script>
+</body>
+</html>
